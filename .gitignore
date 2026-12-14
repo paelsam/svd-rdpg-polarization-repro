@@ -1,0 +1,14 @@
+# Zenodo data: downloaded by scripts/02_download_finnish_networks.py, never committed
+data/*
+!data/.gitkeep
+
+# recomputed SBM grid (compare with results/prob_grid_results.csv)
+results/prob_grid_results_recomputed.csv
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
