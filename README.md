@@ -1,7 +1,7 @@
 # Reproduction: embedding dimension of the SVD-RDPG as a polarization measure
 
-Code and data to reproduce the results and figures of the article (Figures 3, 4
-and 5): a stochastic block model experiment on the relation between the
+Code and data to reproduce the results and figures of the article (Figures 3
+to 6): a stochastic block model experiment on the relation between the
 estimated embedding dimension and the number of blocks, and a case study on
 183 retweet networks of the 2019 Finnish parliamentary elections.
 
@@ -36,13 +36,25 @@ GPU backend needs CuPy: `uv sync --extra gpu`.
     uv run scripts/02_download_finnish_networks.py    # Zenodo data -> data/TwitterNetworks/
     uv run scripts/03_compute_case_study.py           # d_hat per network, slope per topic
     uv run scripts/04_make_figures.py                 # figures/fig3_heatmaps.png, fig4_kde_fixed.png, fig5_quantiles.png
+    uv run scripts/05_make_example_networks.py        # figures/fig_example_networks.png (needs data/TwitterNetworks/)
 
 Script 01 writes `results/prob_grid_results_recomputed.csv` and prints how many
 rows differ from the paper's `results/prob_grid_results.csv`. Script 03
 overwrites `results/graphs_summary_metrics.csv` and
 `results/graph_metrics_with_slope_2.csv`. Script 04 reads only `results/`, so
-the figures can be rebuilt without running 01-03. `--help` lists the options
-of each script.
+the figures can be rebuilt without running 01-03. Script 05 reads `results/`
+and the edge lists downloaded by script 02. `--help` lists the options of each
+script.
+
+The file names in `figures/` predate the final numbering of the article. The
+figures of the article correspond to:
+
+- Figure 3: `fig_example_networks.png` (example retweet networks)
+- Figure 4: `fig3_heatmaps.png` (SBM heatmaps)
+- Figure 5: `fig4_kde_fixed.png` (slope density and fixed-width bins)
+- Figure 6: `fig5_quantiles.png` (quantile bins)
+
+Figures 1 and 2 are diagrams drawn in LaTeX and are not part of this repository.
 
 ## Files in `results/`
 
