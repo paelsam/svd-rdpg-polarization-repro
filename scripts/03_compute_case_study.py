@@ -1,4 +1,4 @@
-"""Case study (Figures 4 and 5): d_hat per network and slope per topic.
+"""Case study (Figures 5 and 6): d_hat per network and slope per topic.
 
 Taken from ``TwitterGraphs.ipynb`` (cells 1, 3, 4 and 5) with paths as
 arguments. Step 1 keeps the topics that have networks in at least two periods

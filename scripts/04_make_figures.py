@@ -1,7 +1,7 @@
-"""Figures 3, 4 and 5 of the article from the CSV files in results/.
+"""Figures 4, 5 and 6 of the article from the CSV files in results/.
 
-Figure 3 (figures/fig3_heatmaps.png): mean d_hat over the (p_intra, p_inter)
-grid for k = 2, 3, 4, from results/prob_grid_results.csv. Figures 4 and 5
+Figure 4 (figures/fig3_heatmaps.png): mean d_hat over the (p_intra, p_inter)
+grid for k = 2, 3, 4, from results/prob_grid_results.csv. Figures 5 and 6
 (figures/fig4_kde_fixed.png, figures/fig5_quantiles.png): distribution of the
 per-topic slope and relative differences between controversial and
 non-controversial topics, from results/graph_metrics_with_slope_2.csv.
@@ -31,7 +31,7 @@ from matplotlib.patches import Patch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# ---------------------------------------------------------------- Figure 3
+# ---------------------------------------------------------------- Figure 4
 P_VALUES = np.round(np.arange(0.1, 1.01, 0.1), 1)
 BLOCK_SIZE = 100
 PANEL_K = [2, 3, 4]
@@ -81,7 +81,7 @@ def plot_d_hat_panel(df, k_values=PANEL_K, p_values=P_VALUES, block_size=BLOCK_S
     return excluded
 
 
-# ------------------------------------------------------------ Figures 4, 5
+# ------------------------------------------------------------ Figures 5, 6
 PANEL_BINS = [5, 8, 12, 24]
 # Muted palette: slate blue for positive differences / controversial, gray for negative / non-controversial.
 C_POS, C_NEG = "#4f6d8a", "#a6a6a6"
@@ -110,7 +110,7 @@ def plot_difference(ax, diff, title):
 
 
 def plot_slope_panels(slopes, out4, out5):
-    # Figure 4: KDE and fixed-width discretization
+    # Figure 5: KDE and fixed-width discretization
     fig = plt.figure(figsize=(17, 7), constrained_layout=True)
     grid = fig.add_gridspec(2, 3)
     ax_kde = fig.add_subplot(grid[:, 0])
@@ -126,7 +126,7 @@ def plot_slope_panels(slopes, out4, out5):
                         f"({tag}) Fixed width, {n_bins} bins")
     fig.savefig(out4, dpi=300, bbox_inches="tight")
 
-    # Figure 5: quantile discretization
+    # Figure 6: quantile discretization
     fig, axes = plt.subplots(2, 2, figsize=(15, 8.5), constrained_layout=True)
     for ax, tag, n_bins in zip(axes.ravel(), "abcd", PANEL_BINS):
         plot_difference(ax, relative_difference(slopes, n_bins, "quantile"),

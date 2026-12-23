@@ -1,4 +1,4 @@
-"""Recompute the SBM grid of the article (Figure 3): d_hat for k = 2, 3, 4.
+"""Recompute the SBM grid of the article (Figure 4): d_hat for k = 2, 3, 4.
 
 Writes results/prob_grid_results_recomputed.csv (same columns as the paper's
 results/prob_grid_results.csv) and, if the paper's file is present, prints the
